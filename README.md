@@ -46,9 +46,21 @@ of the script (`RETENTION_DAYS`, `MAX_ENTRIES`).
 ## The dashboard
 
 `docs/index.html` reads `docs/data.json` (which the script updates on
-every real check) and shows all three categories as separate sections,
-plus when it last checked. Hosted for free via GitHub Pages - see setup
+every check) and shows all three categories as separate sections, plus
+how long ago it last checked. Hosted for free via GitHub Pages - see setup
 step 5.
+
+## When it checks
+
+The workflow asks GitHub for a run every hour, but GitHub starts only a
+few of those a day, hours late and at no fixed time. So every run that
+does start makes a real check, whatever the time, and looks back at least
+a full day; flights that are already logged are skipped. If OpenSky can't
+be reached, the run fails and shows red in the Actions tab.
+
+Departures show up within hours. Arrivals show up the next day, because
+OpenSky only publishes them overnight. A flight that is logged while still
+in the air gets its destination on a later check.
 
 ## Setup
 
@@ -83,8 +95,6 @@ step 5.
 
 6. **Test it manually first:** Actions tab -> "VistaJet LMML watch" -> Run
    workflow, then check the log output before trusting the schedule.
-   Note a manual run outside the 07:00/12:00/15:00 Malta window will
-   correctly do nothing - that's by design, not a failure.
 
 ## WhatsApp alerts (optional)
 
@@ -92,7 +102,8 @@ New VistaJet or military hits can also send a WhatsApp message, using
 Meta's official Cloud API. This is meaningfully more setup than anything
 else here - budget maybe 20-30 minutes of active setup, plus template
 approval time on top (often just minutes, but not guaranteed). Commercial
-hits never trigger a message; there's too much of it.
+hits never trigger a message; there's too much of it. Checks run at any
+hour, so a message can arrive at night.
 
 1. **Create a free Meta Developer account** at developers.facebook.com,
    then create a new App and add the **WhatsApp** product to it. This

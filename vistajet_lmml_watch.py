@@ -40,10 +40,10 @@ Heuristic:  for VistaJet departures only, "this looks like a
             map onto those.
 
 Meant to be triggered on a schedule (see the included GitHub Actions
-workflow). It checks the current Malta local time itself and only does
-real work near 07:00, 12:00 and 15:00, so the workflow can fire at extra
-candidate UTC times (to survive the CET/CEST switch) without wasting API
-credits on the "wrong" ones.
+workflow). Every run does a real check, whatever the time. GitHub starts
+scheduled runs hours late and skips most of them, so nothing here may
+depend on the clock: each check looks back at least a full day, and
+flights that are already logged are skipped.
 """
 
 import json
@@ -61,10 +61,6 @@ MILITARY_RANGES_URL = (
     "https://github.com/wiedehopf/tar1090-db/raw/refs/heads/master/ranges.json"
 )
 MALTA_TZ = ZoneInfo("Europe/Malta")
-TARGET_HOURS = (7, 12, 15)           # local times this should actually run at
-TOLERANCE_MINUTES = 15               # "close enough" to a target hour
-NORMAL_LOOKBACK_HOURS = 20           # covers the longest gap between checks
-WIDE_LOOKBACK_HOURS = 50             # fallback if OpenSky rejects the short window
 SHORT_GROUND_HOURS = 3               # below this, flag a VJ departure as "looks repositioned"
 
 SEEN_FILE = Path("seen_flights.json")          # dedup only, not displayed
@@ -129,26 +125,33 @@ class TokenManager:
 
 
 # ---------------------------------------------------------- opensky calls --
-def query_flights(kind: str, tokens: TokenManager, hours_back: int) -> list:
-    """kind is 'departure' or 'arrival'. Retries with a wider window if
-    OpenSky rejects the short one - its own docs are inconsistent about
-    whether this endpoint wants a MAX or a MIN span of ~2 days, so this
-    handles either case rather than guessing."""
-    end = int(datetime.now(timezone.utc).timestamp())
-    begin = end - hours_back * 3600
-    url = f"https://opensky-network.org/api/flights/{kind}"
+def check_windows(now: datetime) -> tuple:
+    """The (begin, end) pairs to ask OpenSky for: departures, then arrivals.
 
+    Departures appear within minutes, so ask for everything since midnight
+    UTC yesterday. Arrivals only appear overnight, for the days before
+    today, so ask for the two full days before today; that way an arrival
+    is caught whatever time it landed, even if a day's checks ran early.
+    Both stay inside OpenSky's limit of two days per request, and cost 30
+    credits each out of 4,000 a day."""
+    today = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    return (
+        (today - timedelta(days=1), now),
+        (today - timedelta(days=2), today - timedelta(seconds=1)),
+    )
+
+
+def query_flights(kind: str, tokens: TokenManager, begin: datetime, end: datetime) -> list:
+    """kind is 'departure' or 'arrival'. Any failure is raised on purpose,
+    so a check that didn't happen shows up as a failed run."""
     resp = requests.get(
-        url, params={"airport": AIRPORT, "begin": begin, "end": end},
+        f"https://opensky-network.org/api/flights/{kind}",
+        params={"airport": AIRPORT, "begin": int(begin.timestamp()), "end": int(end.timestamp())},
         headers=tokens.headers(), timeout=30,
     )
-    if resp.status_code == 400 and hours_back != WIDE_LOOKBACK_HOURS:
-        begin = end - WIDE_LOOKBACK_HOURS * 3600
-        resp = requests.get(
-            url, params={"airport": AIRPORT, "begin": begin, "end": end},
-            headers=tokens.headers(), timeout=30,
-        )
-    if resp.status_code == 404:
+    print(f"OpenSky {kind}s {begin:%d %b %H:%M} to {end:%d %b %H:%M} UTC: HTTP {resp.status_code}, "
+          f"credits left today: {resp.headers.get('X-Rate-Limit-Remaining', 'unknown')}")
+    if resp.status_code == 404:  # how OpenSky says "no flights"
         return []
     resp.raise_for_status()
     return resp.json()
@@ -222,9 +225,11 @@ def save_history(history: dict, now_malta: datetime):
             f for f in history.get(cat, [])
             if datetime.fromisoformat(f["discovered_utc"]) >= cutoff
         ]
+        # Checks overlap and arrivals come in a day late, so sort by flight time.
+        pruned.sort(key=lambda f: f.get("time_malta", ""), reverse=True)
         cap = MAX_ENTRIES.get(cat)
         if cap is not None:
-            pruned = pruned[:cap]  # newest-first already, so this keeps the most recent
+            pruned = pruned[:cap]  # newest first, so this keeps the most recent
         history[cat] = pruned
 
     HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -275,6 +280,25 @@ def record(d: dict, direction: str, **extra) -> tuple:
     }
     entry.update(extra)
     return entry, event_time
+
+
+def fill_in_places(history: dict, departures: list, arrivals: list) -> int:
+    """A flight logged while it is still in the air has no destination yet.
+    Later checks see the same flight again, so fill the gap in then."""
+    known = {}
+    for direction, flights in (("departure", departures), ("arrival", arrivals)):
+        for d in flights:
+            entry, _ = record(d, direction)
+            if entry["place"] != "Unknown":
+                known[(entry["icao24"], direction, entry["time_malta"])] = entry["place"]
+    filled = 0
+    for cat in CATEGORIES:
+        for f in history[cat]:
+            place = known.get((f.get("icao24"), f.get("direction"), f.get("time_malta")))
+            if place and f.get("place") == "Unknown":
+                f["place"] = place
+                filled += 1
+    return filled
 
 
 # ------------------------------------------------------------- whatsapp ---
@@ -331,28 +355,21 @@ def describe(entry: dict) -> tuple:
 
 
 # ------------------------------------------------------------------ main --
-def is_check_time(now_malta: datetime) -> bool:
-    return any(
-        abs((now_malta - now_malta.replace(hour=h, minute=0, second=0, microsecond=0)).total_seconds())
-        <= TOLERANCE_MINUTES * 60
-        for h in TARGET_HOURS
-    )
-
-
 def main():
-    now_malta = datetime.now(MALTA_TZ)
-    if not is_check_time(now_malta):
-        print(f"{now_malta:%Y-%m-%d %H:%M %Z} - outside the 07:00/12:00/15:00 "
-              f"check window, exiting without calling the API.")
-        return
+    now_utc = datetime.now(timezone.utc)
+    now_malta = now_utc.astimezone(MALTA_TZ)
+    departure_window, arrival_window = check_windows(now_utc)
 
     tokens = TokenManager()
-    departures = query_flights("departure", tokens, NORMAL_LOOKBACK_HOURS)
-    arrivals = query_flights("arrival", tokens, NORMAL_LOOKBACK_HOURS)
+    departures = query_flights("departure", tokens, *departure_window)
+    arrivals = query_flights("arrival", tokens, *arrival_window)
     military_ranges = load_military_ranges()
 
     seen = load_seen()
     history = load_history()
+    filled = fill_in_places(history, departures, arrivals)
+    if filled:
+        print(f"{now_malta:%Y-%m-%d %H:%M} - filled in {filled} missing origin(s) or destination(s).")
     total_new = 0
 
     # ---- VistaJet: departures + arrivals, merged and time-sorted ----

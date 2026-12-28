@@ -226,7 +226,7 @@
   <div class="status">
     <span><span class="dot" aria-hidden="true"></span><span id="last-checked">Loading&hellip;</span></span>
     <span id="elapsed" style="font-size:.75rem; color:var(--muted);">—</span>
-    <span id="next-check"></span>
+    <span>checks a few times a day, at no fixed time</span>
     <button id="refresh" type="button">Refresh now</button>
   </div>
 
@@ -252,7 +252,7 @@
   </section>
 
   <footer>
-    <p>Departure data from <a href="https://opensky-network.org" target="_blank" rel="noopener">OpenSky Network</a> (public ADS-B). Neither section is a complete picture: aircraft that aren't broadcasting ADS-B &mdash; including any military aircraft actively avoiding tracking &mdash; simply won't appear here at all.</p>
+    <p>Departure data from <a href="https://opensky-network.org" target="_blank" rel="noopener">OpenSky Network</a> (public ADS-B). VistaJet arrivals show up the next day, because OpenSky only publishes arrivals overnight. Neither section is a complete picture: aircraft that aren't broadcasting ADS-B &mdash; including any military aircraft actively avoiding tracking &mdash; simply won't appear here at all.</p>
     <p><strong>VistaJet &middot; possible repositioning</strong> flags a short gap between an aircraft's last arrival and a later departure - it only applies to departures, not arrivals. LMML is VistaJet's home base, so that's often just routine operations, not an empty leg. For a flight you can actually book, check the XO app directly.</p>
     <p><strong>Military</strong> flights are identified by matching each aircraft's ICAO24 address against <a href="https://github.com/wiedehopf/tar1090-db" target="_blank" rel="noopener">tar1090-db</a>, a community-maintained list of known-military address ranges. It's an inference from the address block, not an official designation, and it isn't country-specific &mdash; it flags military aircraft worldwide.</p>
     <p><strong>Commercial</strong> is just what's left after the other two categories are pulled out &mdash; in practice mostly scheduled airline traffic through LMML, but technically any departure that isn't flagged VistaJet or military lands here, including other private or general aviation. Kept for 3 days rather than 30, since there's simply a lot more of it.</p>
@@ -261,56 +261,17 @@
 </main>
 
 <script>
-  const TARGET_HOURS = [7, 12, 15];
-  let lastDataTime = null;
+  // When the last real check ran, not when this page last refreshed itself.
+  let lastCheckTime = null;
 
-  function maltaNow() {
-    const parts = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Malta', hour: '2-digit', minute: '2-digit', hour12: false
-    }).formatToParts(new Date());
-    const get = (t) => Number(parts.find(p => p.type === t).value);
-    return { h: get('hour'), m: get('minute') };
-  }
-
-  function nextCheckLabel() {
-    const { h, m } = maltaNow();
-    const nowMinutes = h * 60 + m;
-    for (const t of TARGET_HOURS) {
-      if (t * 60 > nowMinutes) return `next check ~${String(t).padStart(2, '0')}:00`;
-    }
-    return `next check ~07:00 tomorrow`;
-  }
-
-  function countdownToNextCheck() {
-    const now = new Date();
-    const malta = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Malta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
-    }).formatToParts(now);
-    const get = (t) => Number(malta.find(p => p.type === t).value);
-    const h = get('hour'), m = get('minute'), s = get('second');
-    
-    const nowMinutes = h * 60 + m + s / 60;
-    let nextTarget = null;
-    for (const t of TARGET_HOURS) {
-      if (t * 60 > nowMinutes) {
-        nextTarget = t * 60;
-        break;
-      }
-    }
-    if (!nextTarget) nextTarget = (7 * 60) + (24 * 60); // Tomorrow 7am
-    
-    const minutesUntil = Math.floor(nextTarget - nowMinutes);
-    const secondsUntil = Math.floor((nextTarget - nowMinutes) * 60) % 60;
-    return `${minutesUntil}m ${secondsUntil}s until next check`;
-  }
-
-  function elapsedSinceUpdate() {
-    if (!lastDataTime) return '—';
-    const seconds = Math.floor((Date.now() - lastDataTime) / 1000);
-    if (seconds < 60) return `${seconds}s ago`;
-    const minutes = Math.floor(seconds / 60);
+  function sinceLastCheck() {
+    if (!lastCheckTime) return '—';
+    const minutes = Math.max(0, Math.floor((Date.now() - lastCheckTime) / 60000));
+    if (minutes < 1) return 'just now';
     if (minutes < 60) return `${minutes}m ago`;
-    return 'over 1h ago';
+    const hours = Math.floor(minutes / 60);
+    if (hours < 48) return `${hours}h ${minutes % 60}m ago`;
+    return `${Math.floor(hours / 24)} days ago`;
   }
 
   function escapeHtml(s) {
@@ -354,7 +315,9 @@
   }
 
   function render(data) {
-    lastDataTime = Date.now();
+    // Safari only promises to read three decimals of a second, the file has six.
+    const checked = Date.parse(String(data.last_checked_utc || '').replace(/(\.\d{3})\d+/, '$1'));
+    lastCheckTime = Number.isNaN(checked) ? null : checked;
     document.getElementById('last-checked').textContent = data.last_checked_malta
       ? `checked ${data.last_checked_malta} Malta`
       : 'not checked yet';
@@ -374,8 +337,7 @@
   }
 
   function updateTimers() {
-    document.getElementById('next-check').textContent = nextCheckLabel() + ' (' + countdownToNextCheck() + ')';
-    document.getElementById('elapsed').textContent = elapsedSinceUpdate();
+    document.getElementById('elapsed').textContent = sinceLastCheck();
   }
 
   async function load() {
@@ -397,7 +359,7 @@
   // Auto-refresh every 60 seconds
   setInterval(load, 60000);
   
-  // Update countdown and elapsed time every second
+  // Update the elapsed time every second
   setInterval(updateTimers, 1000);
 </script>
 </body>

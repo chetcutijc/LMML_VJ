@@ -2,9 +2,9 @@ name: VistaJet LMML watch
 
 on:
   schedule:
-    # Run every hour. The script checks Malta local time and only does real
-    # work at 07:00, 12:00, and 15:00 anyway, so this just ensures we don't
-    # miss those windows due to cron timing issues.
+    # Asks for a run every hour. GitHub starts far fewer, hours late, so
+    # every run that does start makes a real check and looks back at least a
+    # full day.
     - cron: '0 * * * *'
   workflow_dispatch: {}
 
