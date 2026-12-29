@@ -1,15 +1,195 @@
 {
-  "last_checked_utc": "2026-12-28T18:29:01.923081+00:00",
-  "last_checked_malta": "2026-12-28 19:28",
+  "last_checked_utc": "2026-12-29T00:55:24.599879+00:00",
+  "last_checked_malta": "2026-12-29 01:55",
   "vistajet": [],
   "military": [],
   "commercial": [
+    {
+      "callsign": "RYR9W",
+      "icao24": "4d2213",
+      "direction": "departure",
+      "time_malta": "2026-12-28 22:59",
+      "place": "LICZ",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599500+00:00"
+    },
+    {
+      "callsign": "RYR55SP",
+      "icao24": "4cadf8",
+      "direction": "departure",
+      "time_malta": "2026-12-28 22:54",
+      "place": "Unknown",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599506+00:00"
+    },
+    {
+      "callsign": "RYR55SP",
+      "icao24": "4cadf8",
+      "direction": "departure",
+      "time_malta": "2026-12-28 22:54",
+      "place": "LPPR",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599510+00:00"
+    },
+    {
+      "callsign": "RYR65GD",
+      "icao24": "4ca27a",
+      "direction": "departure",
+      "time_malta": "2026-12-28 22:29",
+      "place": "LIMC",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599515+00:00"
+    },
+    {
+      "callsign": "RYR8849",
+      "icao24": "4ca740",
+      "direction": "departure",
+      "time_malta": "2026-12-28 22:16",
+      "place": "EGSS",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599519+00:00"
+    },
+    {
+      "callsign": "RYR2FV",
+      "icao24": "4ca8d6",
+      "direction": "departure",
+      "time_malta": "2026-12-28 21:56",
+      "place": "LEMD",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599524+00:00"
+    },
+    {
+      "callsign": "OHLWB",
+      "icao24": "461f49",
+      "direction": "departure",
+      "time_malta": "2026-12-28 21:53",
+      "place": "LMML",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599528+00:00"
+    },
+    {
+      "callsign": "WZZ3JY",
+      "icao24": "471dbb",
+      "direction": "departure",
+      "time_malta": "2026-12-28 21:52",
+      "place": "LHBP",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599533+00:00"
+    },
+    {
+      "callsign": "RYR2TQ",
+      "icao24": "4ca893",
+      "direction": "departure",
+      "time_malta": "2026-12-28 21:08",
+      "place": "EGGW",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599538+00:00"
+    },
+    {
+      "callsign": "EZY73EB",
+      "icao24": "408387",
+      "direction": "departure",
+      "time_malta": "2026-12-28 21:07",
+      "place": "EGCC",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599545+00:00"
+    },
+    {
+      "callsign": "RYR80TL",
+      "icao24": "48c2a9",
+      "direction": "departure",
+      "time_malta": "2026-12-28 21:03",
+      "place": "EPKK",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599549+00:00"
+    },
+    {
+      "callsign": "RYR56UF",
+      "icao24": "4cae66",
+      "direction": "departure",
+      "time_malta": "2026-12-28 20:58",
+      "place": "EGBB",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599554+00:00"
+    },
+    {
+      "callsign": "QQE968",
+      "icao24": "06a1cc",
+      "direction": "departure",
+      "time_malta": "2026-12-28 20:49",
+      "place": "LIPX",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599558+00:00"
+    },
+    {
+      "callsign": "RYR67WY",
+      "icao24": "4cac55",
+      "direction": "departure",
+      "time_malta": "2026-12-28 20:24",
+      "place": "LFML",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599562+00:00"
+    },
+    {
+      "callsign": "RYR80VW",
+      "icao24": "4cae54",
+      "direction": "departure",
+      "time_malta": "2026-12-28 20:20",
+      "place": "EGPH",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599567+00:00"
+    },
+    {
+      "callsign": "RU1",
+      "icao24": "461f49",
+      "direction": "departure",
+      "time_malta": "2026-12-28 20:18",
+      "place": "LMML",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599571+00:00"
+    },
+    {
+      "callsign": "WZZ9854",
+      "icao24": "4d20be",
+      "direction": "departure",
+      "time_malta": "2026-12-28 20:13",
+      "place": "EPWA",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599575+00:00"
+    },
+    {
+      "callsign": "RYR8L",
+      "icao24": "4cae4b",
+      "direction": "departure",
+      "time_malta": "2026-12-28 20:03",
+      "place": "LDZA",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599579+00:00"
+    },
+    {
+      "callsign": "THY8UT",
+      "icao24": "4bab28",
+      "direction": "departure",
+      "time_malta": "2026-12-28 19:43",
+      "place": "LTFM",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599584+00:00"
+    },
+    {
+      "callsign": "RYR78PG",
+      "icao24": "4d2303",
+      "direction": "departure",
+      "time_malta": "2026-12-28 19:39",
+      "place": "LIPQ",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599588+00:00"
+    },
     {
       "callsign": "TAY8FO",
       "icao24": "440af4",
       "direction": "departure",
       "time_malta": "2026-12-28 19:26",
-      "place": "Unknown",
+      "place": "LIPE",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922156+00:00"
     },
@@ -27,7 +207,7 @@
       "icao24": "4070e3",
       "direction": "departure",
       "time_malta": "2026-12-28 19:24",
-      "place": "Unknown",
+      "place": "EGGD",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922166+00:00"
     },
@@ -36,7 +216,7 @@
       "icao24": "4caf2b",
       "direction": "departure",
       "time_malta": "2026-12-28 19:13",
-      "place": "Unknown",
+      "place": "EPKB",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922170+00:00"
     },
@@ -45,7 +225,7 @@
       "icao24": "440bcf",
       "direction": "departure",
       "time_malta": "2026-12-28 19:08",
-      "place": "Unknown",
+      "place": "LIMC",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922174+00:00"
     },
@@ -54,7 +234,7 @@
       "icao24": "4d2035",
       "direction": "departure",
       "time_malta": "2026-12-28 18:44",
-      "place": "Unknown",
+      "place": "LIRF",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922178+00:00"
     },
@@ -63,7 +243,7 @@
       "icao24": "4d21be",
       "direction": "departure",
       "time_malta": "2026-12-28 18:25",
-      "place": "Unknown",
+      "place": "LIRF",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922182+00:00"
     },
@@ -72,7 +252,7 @@
       "icao24": "4485b2",
       "direction": "departure",
       "time_malta": "2026-12-28 18:25",
-      "place": "Unknown",
+      "place": "EHBK",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922186+00:00"
     },
@@ -81,7 +261,7 @@
       "icao24": "407f64",
       "direction": "departure",
       "time_malta": "2026-12-28 18:24",
-      "place": "Unknown",
+      "place": "EGKK",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922192+00:00"
     },
@@ -90,7 +270,7 @@
       "icao24": "4cac7b",
       "direction": "departure",
       "time_malta": "2026-12-28 18:22",
-      "place": "Unknown",
+      "place": "EKCH",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922196+00:00"
     },
@@ -108,7 +288,7 @@
       "icao24": "4d21dc",
       "direction": "departure",
       "time_malta": "2026-12-28 18:10",
-      "place": "Unknown",
+      "place": "LOWW",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922205+00:00"
     },
@@ -117,7 +297,7 @@
       "icao24": "4cad64",
       "direction": "departure",
       "time_malta": "2026-12-28 18:09",
-      "place": "Unknown",
+      "place": "EBCI",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922210+00:00"
     },
@@ -126,7 +306,7 @@
       "icao24": "34768f",
       "direction": "departure",
       "time_malta": "2026-12-28 18:07",
-      "place": "Unknown",
+      "place": "LEBL",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922213+00:00"
     },
@@ -135,7 +315,7 @@
       "icao24": "4d21a2",
       "direction": "departure",
       "time_malta": "2026-12-28 17:56",
-      "place": "Unknown",
+      "place": "LEMD",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922217+00:00"
     },
@@ -144,7 +324,7 @@
       "icao24": "4cade4",
       "direction": "departure",
       "time_malta": "2026-12-28 17:51",
-      "place": "Unknown",
+      "place": "LIME",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922221+00:00"
     },
@@ -153,16 +333,25 @@
       "icao24": "4cad12",
       "direction": "departure",
       "time_malta": "2026-12-28 17:35",
-      "place": "Unknown",
+      "place": "ESGG",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922224+00:00"
+    },
+    {
+      "callsign": "RYR6BT",
+      "icao24": "48e9f4",
+      "direction": "departure",
+      "time_malta": "2026-12-28 17:32",
+      "place": "Unknown",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599593+00:00"
     },
     {
       "callsign": "EFW17EA",
       "icao24": "406b84",
       "direction": "departure",
       "time_malta": "2026-12-28 17:21",
-      "place": "Unknown",
+      "place": "EGKK",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922228+00:00"
     },
@@ -180,7 +369,7 @@
       "icao24": "4d2259",
       "direction": "departure",
       "time_malta": "2026-12-28 16:54",
-      "place": "Unknown",
+      "place": "ELLX",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922236+00:00"
     },
@@ -189,7 +378,7 @@
       "icao24": "4d21db",
       "direction": "departure",
       "time_malta": "2026-12-28 16:53",
-      "place": "Unknown",
+      "place": "EGLL",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922240+00:00"
     },
@@ -198,7 +387,7 @@
       "icao24": "3c64a6",
       "direction": "departure",
       "time_malta": "2026-12-28 16:50",
-      "place": "Unknown",
+      "place": "EDDF",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922244+00:00"
     },
@@ -207,7 +396,7 @@
       "icao24": "4d22ab",
       "direction": "departure",
       "time_malta": "2026-12-28 16:40",
-      "place": "Unknown",
+      "place": "EBBR",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922247+00:00"
     },
@@ -219,6 +408,15 @@
       "place": "LIRN",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922251+00:00"
+    },
+    {
+      "callsign": "KMM308",
+      "icao24": "4d24de",
+      "direction": "departure",
+      "time_malta": "2026-12-28 16:25",
+      "place": "EDDM",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599597+00:00"
     },
     {
       "callsign": "RYR5MC",
@@ -234,9 +432,18 @@
       "icao24": "4cadef",
       "direction": "departure",
       "time_malta": "2026-12-28 16:15",
-      "place": "Unknown",
+      "place": "ESSA",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922260+00:00"
+    },
+    {
+      "callsign": "RYR882Q",
+      "icao24": "4d2213",
+      "direction": "departure",
+      "time_malta": "2026-12-28 16:09",
+      "place": "LFOB",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-29T00:55:24.599601+00:00"
     },
     {
       "callsign": "KMM3480",
@@ -252,7 +459,7 @@
       "icao24": "48c2b0",
       "direction": "departure",
       "time_malta": "2026-12-28 15:56",
-      "place": "Unknown",
+      "place": "EPPO",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922268+00:00"
     },
@@ -336,213 +543,6 @@
       "place": "EDDM",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-28T18:29:01.922304+00:00"
-    },
-    {
-      "callsign": "ELI30D",
-      "icao24": "49d5b4",
-      "direction": "departure",
-      "time_malta": "2026-12-28 14:33",
-      "place": "Unknown",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922308+00:00"
-    },
-    {
-      "callsign": "WMT9VN",
-      "icao24": "4d241f",
-      "direction": "departure",
-      "time_malta": "2026-12-28 14:26",
-      "place": "LIRF",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922315+00:00"
-    },
-    {
-      "callsign": "IACMX",
-      "icao24": "300918",
-      "direction": "departure",
-      "time_malta": "2026-12-28 14:13",
-      "place": "LMML",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922319+00:00"
-    },
-    {
-      "callsign": "RU1",
-      "icao24": "461f49",
-      "direction": "departure",
-      "time_malta": "2026-12-28 13:56",
-      "place": "LMML",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922323+00:00"
-    },
-    {
-      "callsign": "DLH7AH",
-      "icao24": "3c6657",
-      "direction": "departure",
-      "time_malta": "2026-12-28 13:56",
-      "place": "EDDF",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922327+00:00"
-    },
-    {
-      "callsign": "RYR1DW",
-      "icao24": "4d2303",
-      "direction": "departure",
-      "time_malta": "2026-12-28 13:53",
-      "place": "LEBL",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922330+00:00"
-    },
-    {
-      "callsign": "EXS6CD",
-      "icao24": "406a63",
-      "direction": "departure",
-      "time_malta": "2026-12-28 13:48",
-      "place": "EGSS",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922334+00:00"
-    },
-    {
-      "callsign": "RYR6PN",
-      "icao24": "4cae58",
-      "direction": "departure",
-      "time_malta": "2026-12-28 13:18",
-      "place": "EGCC",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922338+00:00"
-    },
-    {
-      "callsign": "IACMX",
-      "icao24": "300918",
-      "direction": "departure",
-      "time_malta": "2026-12-28 13:16",
-      "place": "LMML",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922341+00:00"
-    },
-    {
-      "callsign": "RYR36SA",
-      "icao24": "4caf2b",
-      "direction": "departure",
-      "time_malta": "2026-12-28 13:08",
-      "place": "LICZ",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922345+00:00"
-    },
-    {
-      "callsign": "RYR9ED",
-      "icao24": "4cad64",
-      "direction": "departure",
-      "time_malta": "2026-12-28 13:06",
-      "place": "LIPH",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922350+00:00"
-    },
-    {
-      "callsign": "RYR4DR",
-      "icao24": "4cadba",
-      "direction": "departure",
-      "time_malta": "2026-12-28 13:04",
-      "place": "LIRP",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922354+00:00"
-    },
-    {
-      "callsign": "RU1",
-      "icao24": "461f49",
-      "direction": "departure",
-      "time_malta": "2026-12-28 12:53",
-      "place": "LMML",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922358+00:00"
-    },
-    {
-      "callsign": "KMM624",
-      "icao24": "4d2035",
-      "direction": "departure",
-      "time_malta": "2026-12-28 12:36",
-      "place": "LIML",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922361+00:00"
-    },
-    {
-      "callsign": "RYR98FM",
-      "icao24": "4cac55",
-      "direction": "departure",
-      "time_malta": "2026-12-28 12:30",
-      "place": "Unknown",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922365+00:00"
-    },
-    {
-      "callsign": "EXS10CA",
-      "icao24": "4075bb",
-      "direction": "departure",
-      "time_malta": "2026-12-28 12:27",
-      "place": "EGNX",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922369+00:00"
-    },
-    {
-      "callsign": "RYR9HZ",
-      "icao24": "4cadef",
-      "direction": "departure",
-      "time_malta": "2026-12-28 12:12",
-      "place": "LIBD",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922373+00:00"
-    },
-    {
-      "callsign": "NJE031T",
-      "icao24": "490d02",
-      "direction": "departure",
-      "time_malta": "2026-12-28 12:09",
-      "place": "ESSB",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922377+00:00"
-    },
-    {
-      "callsign": "QQE968",
-      "icao24": "06a1cc",
-      "direction": "departure",
-      "time_malta": "2026-12-28 12:06",
-      "place": "Unknown",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922381+00:00"
-    },
-    {
-      "callsign": "RU1",
-      "icao24": "461f49",
-      "direction": "departure",
-      "time_malta": "2026-12-28 12:00",
-      "place": "LMML",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922384+00:00"
-    },
-    {
-      "callsign": "EXS41RZ",
-      "icao24": "4070ea",
-      "direction": "departure",
-      "time_malta": "2026-12-28 11:54",
-      "place": "EGPF",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922388+00:00"
-    },
-    {
-      "callsign": "EZY92RC",
-      "icao24": "405631",
-      "direction": "departure",
-      "time_malta": "2026-12-28 11:42",
-      "place": "EGKK",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922392+00:00"
-    },
-    {
-      "callsign": "KMM3308",
-      "icao24": "4d21dc",
-      "direction": "departure",
-      "time_malta": "2026-12-28 11:34",
-      "place": "EDDM",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-28T18:29:01.922396+00:00"
     }
   ]
 }
