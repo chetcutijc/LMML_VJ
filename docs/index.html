@@ -3,364 +3,217 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LMML Departures Watch</title>
+<title>LMML Watch</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="aircraft-icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#C4142A">
+<meta name="theme-color" content="#b3122a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3b0b13" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="LMML Watch">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0A0C0E;
-    --panel:#15181B;
-    --panel-border:#24282D;
-    --silver:#C9CDD3;
-    --silver-dim:#9AA0A6;
-    --amber:#E8A33D;
-    --vista-red:#C4142A;
-    --muted:#7A828C;
-    --sans: 'IBM Plex Sans', system-ui, sans-serif;
-    --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:
-      radial-gradient(ellipse 900px 500px at 50% -10%, rgba(196,20,42,0.10), transparent),
-      var(--bg);
-    color:var(--silver);
-    font-family:var(--sans);
-    min-height:100vh;
-    padding:32px 18px 64px;
-  }
-  main{max-width:640px;margin:0 auto;}
+  /* Shared look of the JC Projects apps: Overpass, one flat colour band per app, rows instead
+     of cards, light or dark with the phone. LMML's band is VistaJet red. */
+  @font-face{font-family:Overpass;font-weight:100 900;font-display:swap;src:url(fonts/overpass-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F;}
+  @font-face{font-family:Overpass;font-weight:100 900;font-display:swap;src:url(fonts/overpass-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212;}
+  :root{color-scheme:light dark;--band:#b3122a;--on:#fff;--paper:#fff;--ink:#241012;--soft:#6b5255;--line:#ecdfe1;}
+  @media (prefers-color-scheme:dark){:root{--band:#3b0b13;--on:#ffc9ce;--paper:#120b0c;--ink:#f6eced;--soft:#b9a5a7;--line:#38282a;}}
 
-  .eyebrow{
-    font-family:var(--mono);
-    font-size:.72rem;
-    letter-spacing:.12em;
-    color:var(--muted);
-    text-transform:uppercase;
-    margin:0 0 10px;
-  }
-  h1{
-    font-size:clamp(2rem, 8vw, 2.6rem);
-    letter-spacing:.02em;
-    margin:0 0 6px;
-    font-weight:600;
-    color:var(--silver);
-  }
-  .lede{
-    color:var(--silver-dim);
-    font-size:.95rem;
-    margin:0 0 28px;
-    line-height:1.5;
-  }
-  .lede strong{color:var(--silver);font-weight:600;}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0;}
+  [hidden]{display:none !important;}
+  body{background:var(--paper);color:var(--ink);font:16px/1.45 Overpass,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%;}
+  button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;touch-action:manipulation;}
+  a{color:inherit;}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
+  .band :focus-visible{outline-color:var(--on);}
 
-  .status{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    gap:6px 16px;
-    font-family:var(--mono);
-    font-size:.8rem;
-    color:var(--muted);
-    border-top:1px solid var(--panel-border);
-    border-bottom:1px solid var(--panel-border);
-    padding:12px 2px;
-    margin-bottom:32px;
-  }
-  .status .dot{
-    width:7px;height:7px;border-radius:50%;
-    background:var(--amber);
-    display:inline-block;
-    margin-right:2px;
-    flex-shrink:0;
-  }
-  .status button{
-    margin-left:auto;
-    background:none;
-    border:1px solid var(--panel-border);
-    color:var(--silver-dim);
-    font-family:var(--mono);
-    font-size:.75rem;
-    padding:6px 12px;
-    border-radius:5px;
-    cursor:pointer;
-    transition:border-color .15s ease, color .15s ease;
-  }
-  .status button:hover{color:var(--silver);border-color:var(--muted);}
-  .status button:focus-visible{
-    outline:2px solid var(--amber);
-    outline-offset:2px;
-  }
+  /* Band: how fresh the data is, then the three lists as tabs */
+  .band{background:var(--band);color:var(--on);padding:calc(env(safe-area-inset-top) + 18px) 16px 0;}
+  .band > *{max-width:1080px;margin-inline:auto;}
+  .top{display:flex;align-items:center;gap:8px;}
+  h1{margin-right:auto;font-size:34px;font-weight:900;line-height:1;}
+  #refresh{min-height:44px;padding:3px 18px 0;border-radius:22px;background:var(--on);color:var(--band);font-weight:800;}
+  .sum{min-height:122px;padding:14px 0 16px;}
+  .sum b{display:block;font-size:46px;font-weight:900;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+  .sum span{display:block;max-width:44ch;font-weight:600;}
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-inline:-16px;}
+  .tab{padding:10px 2px 8px;border-radius:12px 12px 0 0;font-size:14px;font-weight:600;line-height:1.15;}
+  .tab b{display:block;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;}
+  .tab[aria-pressed=true]{background:var(--paper);color:var(--ink);}
 
-  section{margin-bottom:36px;}
-  .board-label{
-    display:flex;
-    align-items:baseline;
-    gap:8px;
-    font-family:var(--mono);
-    font-size:.72rem;
-    letter-spacing:.14em;
-    color:var(--muted);
-    text-transform:uppercase;
-    margin:0 0 8px 2px;
-  }
-  .board-label .count{
-    color:var(--silver-dim);
-    letter-spacing:0;
-    text-transform:none;
-  }
+  main{max-width:1112px;margin-inline:auto;padding:4px 16px calc(env(safe-area-inset-bottom) + 48px);}
+  h2{display:flex;align-items:baseline;gap:8px;padding:18px 0 4px;font-size:19px;font-weight:900;line-height:1.2;}
+  h2 span{color:var(--soft);font-weight:600;}
+  ul{list-style:none;columns:2 340px;column-gap:36px;}
+  li{display:grid;grid-template-columns:54px 104px minmax(0,1fr);gap:0 10px;align-items:baseline;padding:10px 0 7px;border-bottom:1px solid var(--line);break-inside:avoid;line-height:1.35;}
+  li b{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;}
+  .flight{font-weight:600;overflow-wrap:anywhere;}
+  .place small,.unknown{color:var(--soft);font-size:15px;}
+  .place small{white-space:nowrap;}
+  .more{grid-column:2 / 4;color:var(--soft);font-size:15px;}
+  .tag{padding:1px 6px 0;border-radius:5px;background:var(--band);color:var(--on);font-weight:800;}
+  .empty{padding:32px 0 8px;font-size:17px;}
+  footer{display:grid;gap:10px;margin-top:28px;color:var(--soft);font-size:15px;}
+  footer p{max-width:68ch;}
 
-  ul.board{
-    list-style:none;
-    margin:0;
-    padding:0;
-    background:var(--panel);
-    border:1px solid var(--panel-border);
-    border-radius:10px;
-    overflow:hidden;
-  }
-  .row{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:baseline;
-    gap:2px 14px;
-    padding:15px 18px;
-    border-bottom:1px solid var(--panel-border);
-    animation:fadein .4s ease both;
-  }
-  .row:last-child{border-bottom:none;}
-  .row.flagged{border-left:3px solid var(--vista-red); padding-left:15px;}
-  .row .time{
-    font-family:var(--mono);
-    color:var(--amber);
-    font-weight:600;
-    font-size:1.05rem;
-    font-variant-numeric:tabular-nums;
-  }
-  .row .flight{
-    font-family:var(--mono);
-    color:var(--silver);
-    font-weight:500;
-    letter-spacing:.02em;
-  }
-  .row .dir{
-    font-family:var(--mono);
-    font-size:.68rem;
-    color:var(--muted);
-    border:1px solid var(--panel-border);
-    border-radius:4px;
-    padding:1px 5px;
-    text-transform:uppercase;
-    letter-spacing:.05em;
-  }
-  .row .aircraft{
-    font-size:.8rem;
-    color:var(--silver-dim);
-    font-family:var(--mono);
-  }
-  .row .date{
-    margin-left:auto;
-    color:var(--muted);
-    font-size:.75rem;
-    font-family:var(--mono);
-  }
-  .row .dest{
-    flex-basis:100%;
-    color:var(--silver-dim);
-    font-size:.88rem;
-  }
-  .row .tag{
-    flex-basis:100%;
-    color:var(--vista-red);
-    font-size:.72rem;
-    letter-spacing:.03em;
-    font-family:var(--mono);
-  }
-  .row.empty{
-    color:var(--silver-dim);
-    font-size:.92rem;
-    line-height:1.6;
-    padding:26px 18px;
-    animation:none;
-  }
-
-  footer{
-    font-size:.78rem;
-    color:var(--muted);
-    line-height:1.65;
-    border-top:1px solid var(--panel-border);
-    padding-top:18px;
-  }
-  footer a{color:var(--silver-dim);}
-  footer p{margin:0 0 10px;}
-  footer p:last-child{margin-bottom:0;}
-
-  @keyframes fadein{
-    from{opacity:0; transform:translateY(3px);}
-    to{opacity:1; transform:translateY(0);}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .row{animation:none;}
-  }
+  #toast{position:fixed;inset:auto 16px calc(env(safe-area-inset-bottom) + 16px);width:fit-content;margin-inline:auto;padding:13px 18px 10px;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:600;pointer-events:none;}
+  @media (min-width:640px){.tabs{grid-template-columns:repeat(3,140px);margin-inline:auto;}.sum{min-height:100px;}.sum span{max-width:none;}}
+  @media (min-width:1112px){.tabs{margin-left:calc((100% - 1080px) / 2);}}
 </style>
 </head>
 <body>
+<header class="band">
+  <div class="top">
+    <h1>LMML Watch</h1>
+    <button id="refresh" type="button">Refresh</button>
+  </div>
+  <p class="sum"><b id="ago"></b><span id="when">Loading&hellip;</span></p>
+  <div class="tabs" role="group" aria-label="Which flights to show">
+    <button type="button" class="tab" data-list="vistajet" aria-pressed="false"><b>&ndash;</b>VistaJet</button>
+    <button type="button" class="tab" data-list="military" aria-pressed="false"><b>&ndash;</b>Military</button>
+    <button type="button" class="tab" data-list="commercial" aria-pressed="false"><b>&ndash;</b>Commercial</button>
+  </div>
+</header>
+
 <main>
-  <div style="display:flex; align-items:center; gap:12px; margin-bottom:24px;">
-    <img src="aircraft-icon.svg" alt="Aircraft icon" width="48" height="48" style="flex-shrink:0;">
-    <div>
-      <p class="eyebrow" style="margin-bottom:4px;">Malta &middot; LMML</p>
-      <h1 style="margin:0;">Departures Watch</h1>
-    </div>
-  </div>
-  <p class="lede">Three things this watches for at Malta: <strong>VistaJet</strong> arrivals and departures, anything flagged <strong>military</strong> by ICAO24 address (departures only), and <strong>commercial</strong> &mdash; everything else departing LMML. None of the three lists are exhaustive &mdash; see the note below.</p>
-
-  <div class="status">
-    <span><span class="dot" aria-hidden="true"></span><span id="last-checked">Loading&hellip;</span></span>
-    <span id="elapsed" style="font-size:.75rem; color:var(--muted);">—</span>
-    <span>checks a few times a day, at no fixed time</span>
-    <button id="refresh" type="button">Refresh now</button>
-  </div>
-
-  <section>
-    <p class="board-label">VistaJet <span class="count" id="count-vistajet"></span></p>
-    <ul class="board" id="board-vistajet">
-      <li class="row empty">Loading&hellip;</li>
-    </ul>
-  </section>
-
-  <section>
-    <p class="board-label">Military <span class="count" id="count-military"></span></p>
-    <ul class="board" id="board-military">
-      <li class="row empty">Loading&hellip;</li>
-    </ul>
-  </section>
-
-  <section>
-    <p class="board-label">Commercial <span class="count" id="count-commercial"></span></p>
-    <ul class="board" id="board-commercial">
-      <li class="row empty">Loading&hellip;</li>
-    </ul>
-  </section>
-
+  <div id="flights"></div>
   <footer>
-    <p>Departure data from <a href="https://opensky-network.org" target="_blank" rel="noopener">OpenSky Network</a> (public ADS-B). VistaJet arrivals show up the next day, because OpenSky only publishes arrivals overnight. Neither section is a complete picture: aircraft that aren't broadcasting ADS-B &mdash; including any military aircraft actively avoiding tracking &mdash; simply won't appear here at all.</p>
-    <p><strong>VistaJet &middot; possible repositioning</strong> flags a short gap between an aircraft's last arrival and a later departure - it only applies to departures, not arrivals. LMML is VistaJet's home base, so that's often just routine operations, not an empty leg. For a flight you can actually book, check the XO app directly.</p>
-    <p><strong>Military</strong> flights are identified by matching each aircraft's ICAO24 address against <a href="https://github.com/wiedehopf/tar1090-db" target="_blank" rel="noopener">tar1090-db</a>, a community-maintained list of known-military address ranges. It's an inference from the address block, not an official designation, and it isn't country-specific &mdash; it flags military aircraft worldwide.</p>
-    <p><strong>Commercial</strong> is just what's left after the other two categories are pulled out &mdash; in practice mostly scheduled airline traffic through LMML, but technically any departure that isn't flagged VistaJet or military lands here, including other private or general aviation. Kept for 3 days rather than 30, since there's simply a lot more of it.</p>
-    <p>New VistaJet or military hits can also trigger a WhatsApp message if that's set up - see the README. Commercial never does; there's too much of it.</p>
+    <p data-note="vistajet" hidden>VistaJet callsigns, arriving and leaving, for the last 30 days. Arrivals show up a day late, because OpenSky publishes them overnight. &ldquo;Possible repositioning&rdquo; marks a departure soon after the same jet landed. Malta is VistaJet&rsquo;s home base, so it is often just routine.</p>
+    <p data-note="military" hidden>Departures in the last 30 days whose aircraft address falls in a known military range. The ranges come from <a href="https://github.com/wiedehopf/tar1090-db" target="_blank" rel="noopener">tar1090-db</a> and cover every country. They are an inference, not an official list.</p>
+    <p data-note="commercial" hidden>Everything else that left in the last 3 days, up to 60 flights. Mostly airlines, with some private flights. A destination is filled in once the flight has landed.</p>
+    <p>Flight data from <a href="https://opensky-network.org" target="_blank" rel="noopener">OpenSky Network</a> (public ADS-B). Aircraft that aren&rsquo;t broadcasting don&rsquo;t appear here at all.</p>
+    <p><a href="https://chetcutijc.github.io/chetcutijean.github.io/">All projects</a></p>
   </footer>
 </main>
+<div id="toast" role="status" hidden></div>
 
 <script>
-  // When the last real check ran, not when this page last refreshed itself.
-  let lastCheckTime = null;
+{
+  const LISTS = {
+    vistajet: 'No VistaJet seen in the last 30 days.',
+    military: 'No military departures seen in the last 30 days.',
+    commercial: 'No departures logged in the last 3 days.',
+  };
+  const $ = id => document.getElementById(id);
+  let data = null;      // the last data.json that loaded
+  let airports = {};    // ICAO code -> name, for the airports flights from Malta tend to use
+  let open = null;      // the list on screen; picked on the first load, then only by a tap
 
-  function sinceLastCheck() {
-    if (!lastCheckTime) return '—';
-    const minutes = Math.max(0, Math.floor((Date.now() - lastCheckTime) / 60000));
-    if (minutes < 1) return 'just now';
-    if (minutes < 60) return `${minutes}m ago`;
-    const hours = Math.floor(minutes / 60);
-    if (hours < 48) return `${hours}h ${minutes % 60}m ago`;
-    return `${Math.floor(hours / 24)} days ago`;
-  }
+  // Flight details come from outside: they go in as text, never as HTML.
+  const make = (tag, className, text) => {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text != null) el.textContent = text;
+    return el;
+  };
 
-  function escapeHtml(s) {
-    const div = document.createElement('div');
-    div.textContent = s == null ? '' : String(s);
-    return div.innerHTML;
-  }
+  // "2026-12-31" in Malta, today minus some days
+  const maltaDay = daysAgo => new Date(Date.now() - daysAgo * 864e5).toLocaleDateString('en-CA', { timeZone: 'Europe/Malta' });
+  const dayName = day => day === maltaDay(0) ? 'Today' : day === maltaDay(1) ? 'Yesterday'
+    : new Date(day + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).replace(',', '');
 
-  function renderBoard(elementId, countId, flights, opts) {
-    const board = document.getElementById(elementId);
-    const count = document.getElementById(countId);
-    flights = flights || [];
-    count.textContent = flights.length ? `(${flights.length})` : '';
-
-    if (flights.length === 0) {
-      board.innerHTML = `<li class="row empty">${opts.emptyMessage}</li>`;
-      return;
+  function place(flight) {
+    const code = flight.place || flight.destination;
+    const arriving = flight.direction === 'arrival';
+    if (!code || code === 'Unknown') {
+      // A departure logged in the air gets its destination on a later check, normally within a day.
+      const recent = (flight.time_malta || '').slice(0, 10) >= maltaDay(1);
+      return make('span', 'unknown', arriving ? 'Origin unknown' : recent ? 'Not known yet' : 'Unknown');
     }
-
-    board.innerHTML = flights.map(f => {
-      const timeMalta = f.time_malta || f.departed_malta || '';
-      const [datePart, timePart] = timeMalta.split(' ');
-      const place = f.place || f.destination;
-      const isArrival = f.direction === 'arrival';
-      const placeLabel = (!place || place === 'Unknown')
-        ? (isArrival ? 'origin unclear' : 'destination unclear')
-        : escapeHtml(place);
-      const flagged = opts.showFlag && !isArrival && f.likely_repositioning;
-      const aircraft = f.aircraft_type ? `<span class="aircraft">${escapeHtml(f.aircraft_type)}</span>` : '';
-      return `
-        <li class="row${flagged ? ' flagged' : ''}">
-          <span class="time">${escapeHtml(timePart || '--:--')}</span>
-          <span class="flight">${escapeHtml(f.callsign)}</span>
-          ${isArrival ? '<span class="dir">arr</span>' : ''}
-          <span class="date">${escapeHtml(datePart || '')}</span>
-          ${aircraft}
-          <span class="dest">${isArrival ? 'from' : 'to'} ${placeLabel}</span>
-          ${flagged ? '<span class="tag">possible repositioning &middot; unconfirmed</span>' : ''}
-        </li>`;
-    }).join('');
+    const el = make('span', 'place', open === 'vistajet' ? (arriving ? 'from ' : 'to ') : '');
+    el.append(airports[code] ? airports[code] + ' ' : '', airports[code] ? make('small', '', code) : code);
+    return el;
   }
 
-  function render(data) {
+  function row(flight) {
+    const li = make('li');
+    li.append(
+      make('b', '', (flight.time_malta || flight.departed_malta || '').slice(11) || '--:--'),
+      make('span', 'flight', flight.callsign),
+      place(flight),
+    );
+    const type = flight.aircraft_type && flight.aircraft_type !== 'Unknown' ? flight.aircraft_type : '';
+    const repositioning = open === 'vistajet' && flight.direction !== 'arrival' && flight.likely_repositioning;
+    if (type || repositioning) {
+      const more = make('p', 'more', type ? type + ' ' : '');
+      if (repositioning) more.append(make('span', 'tag', 'Possible repositioning'));
+      li.append(more);
+    }
+    return li;
+  }
+
+  function drawFlights() {
+    const flights = data[open] || [];
+    const days = new Map();
+    for (const flight of flights) {
+      const day = (flight.time_malta || flight.departed_malta || '').slice(0, 10);
+      if (!days.has(day)) days.set(day, []);
+      days.get(day).push(flight);
+    }
+    const parts = [];
+    for (const [day, list] of days) {
+      const heading = make('h2', '', day ? dayName(day) : 'No date');
+      heading.append(make('span', '', list.length));
+      const ul = make('ul');
+      ul.append(...list.map(row));
+      parts.push(heading, ul);
+    }
+    $('flights').replaceChildren(...(parts.length ? parts : [make('p', 'empty', LISTS[open])]));
+    for (const tab of document.querySelectorAll('.tab')) {
+      tab.setAttribute('aria-pressed', tab.dataset.list === open);
+      tab.firstElementChild.textContent = (data[tab.dataset.list] || []).length;
+    }
+    for (const note of document.querySelectorAll('[data-note]')) note.hidden = note.dataset.note !== open;
+  }
+
+  // How long since the last real check, not since this page refreshed itself.
+  function drawAge() {
+    if (!data) return;
     // Safari only promises to read three decimals of a second, the file has six.
     const checked = Date.parse(String(data.last_checked_utc || '').replace(/(\.\d{3})\d+/, '$1'));
-    lastCheckTime = Number.isNaN(checked) ? null : checked;
-    document.getElementById('last-checked').textContent = data.last_checked_malta
-      ? `checked ${data.last_checked_malta} Malta`
-      : 'not checked yet';
-
-    renderBoard('board-vistajet', 'count-vistajet', data.vistajet, {
-      showFlag: true,
-      emptyMessage: 'No VistaJet arrivals or departures logged yet.',
-    });
-    renderBoard('board-military', 'count-military', data.military, {
-      showFlag: false,
-      emptyMessage: 'No military departures logged yet.',
-    });
-    renderBoard('board-commercial', 'count-commercial', data.commercial, {
-      showFlag: false,
-      emptyMessage: 'No commercial departures logged yet.',
-    });
+    if (Number.isNaN(checked)) { $('ago').textContent = 'Not checked yet'; $('when').textContent = ''; return; }
+    const minutes = Math.max(0, Math.floor((Date.now() - checked) / 60000)), hours = Math.floor(minutes / 60);
+    $('ago').textContent = minutes < 1 ? 'Just now' : minutes < 60 ? minutes + ' min ago' : hours < 48 ? hours + ' h ago' : Math.floor(hours / 24) + ' days ago';
+    const [day, time] = String(data.last_checked_malta || '').split(' '), name = dayName(day);
+    $('when').textContent = `Last check, ${name === 'Today' || name === 'Yesterday' ? name.toLowerCase() : name} at ${time}. `
+      + (hours < 24 ? 'A few run each day, at no fixed time.' : 'That’s longer than usual, so the checks may have stopped.');
   }
 
-  function updateTimers() {
-    document.getElementById('elapsed').textContent = sinceLastCheck();
+  let toastTimer = 0;
+  function toast(text) {
+    $('toast').textContent = text;
+    $('toast').hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { $('toast').hidden = true; }, 4000);
   }
 
-  async function load() {
+  async function load(tapped) {
+    const before = data && data.last_checked_utc;
     try {
-      const res = await fetch('data.json', { cache: 'no-store' });
-      if (!res.ok) throw new Error('no data yet');
-      render(await res.json());
-    } catch (e) {
-      render({ last_checked_malta: null, vistajet: [], military: [], commercial: [] });
+      const answer = await fetch('data.json', { cache: 'no-store' });
+      if (!answer.ok) throw new Error(answer.status);
+      data = await answer.json();
+    } catch {
+      if (!data) $('when').textContent = 'The flights didn’t load. Check your connection and tap Refresh.';
+      else if (tapped) toast('That didn’t load. Check your connection.');
+      return;
     }
+    if (!open) open = Object.keys(LISTS).find(list => (data[list] || []).length) || 'vistajet';
+    drawFlights();
+    drawAge();
+    if (tapped) toast(data.last_checked_utc === before ? 'No newer check yet' : 'Updated');
   }
 
-  document.getElementById('refresh').addEventListener('click', load);
-  
-  // Initial load and timers
+  for (const tab of document.querySelectorAll('.tab')) {
+    tab.addEventListener('click', () => { if (data) { open = tab.dataset.list; drawFlights(); } });
+  }
+  $('refresh').addEventListener('click', () => load(true));
+
+  fetch('airports.json').then(answer => answer.ok ? answer.json() : {}).then(names => { airports = names; if (data) drawFlights(); }, () => {});
   load();
-  updateTimers();
-  
-  // Auto-refresh every 60 seconds
   setInterval(load, 60000);
-  
-  // Update the elapsed time every second
-  setInterval(updateTimers, 1000);
+  setInterval(drawAge, 10000);
+}
 </script>
 </body>
 </html>
