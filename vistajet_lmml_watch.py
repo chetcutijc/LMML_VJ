@@ -10,7 +10,8 @@ categories:
                 departures from and arrivals into LMML.
   - military:   departures whose ICAO24 address falls in a known-military
                 hex range, per the community-maintained tar1090-db
-                project (used by the popular tar1090 ADS-B web display).
+                project (used by the popular tar1090 ADS-B web display),
+                plus the aircraft listed in EXTRA_MILITARY.
   - commercial: everything else departing LMML - whatever isn't caught
                 by the two rules above. In practice that's overwhelmingly
                 scheduled airline traffic, but technically it also
@@ -60,6 +61,10 @@ VISTAJET_CALLSIGN_PREFIX = "VJT"     # VistaJet's ICAO airline designator
 MILITARY_RANGES_URL = (
     "https://github.com/wiedehopf/tar1090-db/raw/refs/heads/master/ranges.json"
 )
+# Military aircraft those ranges miss: ICAO24 address -> what it is.
+EXTRA_MILITARY = {
+    "4d20ea": "IAI Heron drone",     # AS2633, Armed Forces of Malta
+}
 MALTA_TZ = ZoneInfo("Europe/Malta")
 SHORT_GROUND_HOURS = 3               # below this, flag a VJ departure as "looks repositioned"
 
@@ -208,6 +213,8 @@ def load_military_ranges() -> list:
 def is_military(icao24: str, ranges: list) -> bool:
     if not icao24:
         return False
+    if icao24.lower() in EXTRA_MILITARY:
+        return True
     val = int(icao24, 16)
     return any(lo <= val <= hi for lo, hi in ranges)
 
@@ -299,7 +306,7 @@ def record(d: dict, direction: str, **extra) -> tuple:
         "direction": direction,
         "time_malta": f"{event_time:%Y-%m-%d %H:%M}",
         "place": place,
-        "aircraft_type": d.get("aircraft_type") or "Unknown",
+        "aircraft_type": d.get("aircraft_type") or EXTRA_MILITARY.get(d["icao24"].lower()) or "Unknown",
         "discovered_utc": datetime.now(timezone.utc).isoformat(),
     }
     entry.update(extra)

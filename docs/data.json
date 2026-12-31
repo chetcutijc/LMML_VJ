@@ -2,7 +2,35 @@
   "last_checked_utc": "2026-12-31T09:45:00.158025+00:00",
   "last_checked_malta": "2026-12-31 10:44",
   "vistajet": [],
-  "military": [],
+  "military": [
+    {
+      "callsign": "AS2633",
+      "icao24": "4d20ea",
+      "direction": "departure",
+      "time_malta": "2026-12-31 00:48",
+      "place": "Unknown",
+      "aircraft_type": "IAI Heron drone",
+      "discovered_utc": "2026-12-31T01:36:08.193954+00:00"
+    },
+    {
+      "callsign": "AS2633",
+      "icao24": "4d20ea",
+      "direction": "departure",
+      "time_malta": "2026-12-30 15:55",
+      "place": "LMML",
+      "aircraft_type": "IAI Heron drone",
+      "discovered_utc": "2026-12-30T20:41:57.777625+00:00"
+    },
+    {
+      "callsign": "AS2633",
+      "icao24": "4d20ea",
+      "direction": "departure",
+      "time_malta": "2026-12-30 01:05",
+      "place": "LMML",
+      "aircraft_type": "IAI Heron drone",
+      "discovered_utc": "2026-12-30T05:56:01.439344+00:00"
+    }
+  ],
   "commercial": [
     {
       "callsign": "IACMX",
@@ -282,15 +310,6 @@
       "place": "LICC",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-31T09:12:03.974742+00:00"
-    },
-    {
-      "callsign": "AS2633",
-      "icao24": "4d20ea",
-      "direction": "departure",
-      "time_malta": "2026-12-31 00:48",
-      "place": "Unknown",
-      "aircraft_type": "Unknown",
-      "discovered_utc": "2026-12-31T01:36:08.193954+00:00"
     },
     {
       "callsign": "RYR1DW",
