@@ -4,7 +4,8 @@ Watches departures from Malta (LMML) using OpenSky Network's free ADS-B
 data, and sorts what it finds into three categories on a small dashboard:
 
 - **VistaJet** - ICAO callsign prefix `VJT`, both arrivals and departures
-- **Military** - ICAO24 address falls in a known-military hex range (departures only)
+- **Military** - ICAO24 address falls in a known-military hex range, or is
+  on a short list in the script (departures only)
 - **Commercial** - everything else departing (mostly scheduled airline
   traffic, but technically any departure not caught by the two rules above)
 
@@ -36,7 +37,9 @@ from the address block, not an official designation, and it isn't
 scoped to any one country - it flags military aircraft worldwide. The
 script fetches this list fresh on every run; if that fetch fails, the
 military category is just skipped for that run rather than the whole
-thing breaking.
+thing breaking. The list misses some aircraft, so `EXTRA_MILITARY` in the
+script adds them one by one: so far the Armed Forces of Malta's Heron drone
+(AS2633).
 
 **Commercial**: whatever isn't VistaJet or military. There's a lot more
 of it than the other two categories, so it's kept for 3 days (not 30)
