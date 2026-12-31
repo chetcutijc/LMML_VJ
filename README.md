@@ -39,7 +39,7 @@ script fetches this list fresh on every run; if that fetch fails, the
 military category is just skipped for that run rather than the whole
 thing breaking. The list misses some aircraft, so `EXTRA_MILITARY` in the
 script adds them one by one: so far the Armed Forces of Malta's Heron drone
-(AS2633).
+(AS2633) and AW139 helicopter (AS1428).
 
 **Commercial**: whatever isn't VistaJet or military. There's a lot more
 of it than the other two categories, so it's kept for 3 days (not 30)
