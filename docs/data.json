@@ -1,9 +1,36 @@
 {
-  "last_checked_utc": "2026-12-31T09:12:03.975830+00:00",
-  "last_checked_malta": "2026-12-31 10:12",
+  "last_checked_utc": "2026-12-31T09:45:00.158025+00:00",
+  "last_checked_malta": "2026-12-31 10:44",
   "vistajet": [],
   "military": [],
   "commercial": [
+    {
+      "callsign": "IACMX",
+      "icao24": "300918",
+      "direction": "departure",
+      "time_malta": "2026-12-31 10:33",
+      "place": "Unknown",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-31T09:45:00.157457+00:00"
+    },
+    {
+      "callsign": "SWR70T",
+      "icao24": "4b028e",
+      "direction": "departure",
+      "time_malta": "2026-12-31 10:20",
+      "place": "Unknown",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-31T09:45:00.157471+00:00"
+    },
+    {
+      "callsign": "RYR5QA",
+      "icao24": "4d227b",
+      "direction": "departure",
+      "time_malta": "2026-12-31 10:12",
+      "place": "Unknown",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-31T09:45:00.157478+00:00"
+    },
     {
       "callsign": "RYR9JW",
       "icao24": "48c2a1",
@@ -108,7 +135,7 @@
       "icao24": "4ca763",
       "direction": "departure",
       "time_malta": "2026-12-31 08:53",
-      "place": "Unknown",
+      "place": "LIMF",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-31T09:12:03.974686+00:00"
     },
@@ -129,6 +156,15 @@
       "place": "Unknown",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-31T09:12:03.974694+00:00"
+    },
+    {
+      "callsign": "RYR98FM",
+      "icao24": "4ca24c",
+      "direction": "departure",
+      "time_malta": "2026-12-31 08:18",
+      "place": "Unknown",
+      "aircraft_type": "Unknown",
+      "discovered_utc": "2026-12-31T09:45:00.157484+00:00"
     },
     {
       "callsign": "KMM100A",
@@ -153,7 +189,7 @@
       "icao24": "4d21a2",
       "direction": "departure",
       "time_malta": "2026-12-31 07:13",
-      "place": "Unknown",
+      "place": "EHAM",
       "aircraft_type": "Unknown",
       "discovered_utc": "2026-12-31T09:12:03.974705+00:00"
     },
