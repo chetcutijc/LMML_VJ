@@ -63,6 +63,11 @@ MILITARY_RANGES_URL = (
 MALTA_TZ = ZoneInfo("Europe/Malta")
 SHORT_GROUND_HOURS = 3               # below this, flag a VJ departure as "looks repositioned"
 
+# OpenSky re-times flights overnight, by seconds or a few minutes, so last
+# night's flights come back in the morning with a slightly different start.
+# Two starts of one aircraft this close together are the same flight.
+SAME_FLIGHT = timedelta(minutes=20)
+
 SEEN_FILE = Path("seen_flights.json")          # dedup only, not displayed
 SEEN_RETENTION_DAYS = 14
 
@@ -160,6 +165,25 @@ def query_flights(kind: str, tokens: TokenManager, begin: datetime, end: datetim
 # ------------------------------------------------------------ categorising --
 def flight_key(d: dict) -> str:
     return f"{d['icao24']}-{d['firstSeen']}"
+
+
+def not_logged_yet(flights: list, seen: set) -> list:
+    """The flights that aren't in seen, each one once. OpenSky can also
+    list one flight twice in the same answer; the one with both airports
+    filled in is kept."""
+    starts = {}
+    for key in seen:
+        icao24, first_seen = key.rsplit("-", 1)
+        starts.setdefault(icao24, []).append(int(first_seen))
+    fresh = []
+    complete_first = sorted(flights, key=lambda d: not (d.get("estArrivalAirport") and d.get("estDepartureAirport")))
+    for d in complete_first:
+        known = starts.setdefault(d["icao24"], [])
+        if any(abs(d["firstSeen"] - start) <= SAME_FLIGHT.total_seconds() for start in known):
+            continue
+        known.append(d["firstSeen"])
+        fresh.append(d)
+    return fresh
 
 
 def is_vistajet(d: dict) -> bool:
@@ -284,19 +308,23 @@ def record(d: dict, direction: str, **extra) -> tuple:
 
 def fill_in_places(history: dict, departures: list, arrivals: list) -> int:
     """A flight logged while it is still in the air has no destination yet.
-    Later checks see the same flight again, so fill the gap in then."""
+    Later checks see the same flight again, perhaps re-timed by a few
+    minutes, so fill the gap in then."""
     known = {}
     for direction, flights in (("departure", departures), ("arrival", arrivals)):
         for d in flights:
-            entry, _ = record(d, direction)
+            entry, event_time = record(d, direction)
             if entry["place"] != "Unknown":
-                known[(entry["icao24"], direction, entry["time_malta"])] = entry["place"]
+                known.setdefault((entry["icao24"], direction), []).append((event_time, entry["place"]))
     filled = 0
     for cat in CATEGORIES:
         for f in history[cat]:
-            place = known.get((f.get("icao24"), f.get("direction"), f.get("time_malta")))
-            if place and f.get("place") == "Unknown":
-                f["place"] = place
+            if f.get("place") != "Unknown":
+                continue
+            logged = datetime.strptime(f["time_malta"], "%Y-%m-%d %H:%M").replace(tzinfo=MALTA_TZ)
+            matches = [(abs(when - logged), place) for when, place in known.get((f.get("icao24"), f.get("direction")), [])]
+            if matches and min(matches)[0] <= SAME_FLIGHT:
+                f["place"] = min(matches)[1]
                 filled += 1
     return filled
 
@@ -373,8 +401,8 @@ def main():
     total_new = 0
 
     # ---- VistaJet: departures + arrivals, merged and time-sorted ----
-    new_vj_dep = [d for d in departures if is_vistajet(d) and flight_key(d) not in seen]
-    new_vj_arr = [a for a in arrivals if is_vistajet(a) and flight_key(a) not in seen]
+    new_vj_dep = not_logged_yet([d for d in departures if is_vistajet(d)], seen)
+    new_vj_arr = not_logged_yet([a for a in arrivals if is_vistajet(a)], seen)
 
     vj_batch = []
     for d in new_vj_dep:
@@ -403,9 +431,7 @@ def main():
 
     # ---- Military / commercial: departures only, unchanged scope ----
     new_mil, new_other = [], []
-    for d in departures:
-        if is_vistajet(d) or flight_key(d) in seen:
-            continue
+    for d in not_logged_yet([d for d in departures if not is_vistajet(d)], seen):
         (new_mil if is_military(d.get("icao24"), military_ranges) else new_other).append(d)
 
     for cat, items, alert in (("military", new_mil, True), ("commercial", new_other, False)):

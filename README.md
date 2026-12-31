@@ -46,17 +46,23 @@ of the script (`RETENTION_DAYS`, `MAX_ENTRIES`).
 ## The dashboard
 
 `docs/index.html` reads `docs/data.json` (which the script updates on
-every check) and shows all three categories as separate sections, plus
-how long ago it last checked. Hosted for free via GitHub Pages - see setup
-step 5.
+every check) and shows the three categories as tabs, plus how long ago it
+last checked. `docs/airports.json` turns the most likely airport codes into
+names; any other code is shown as it is. Hosted for free via GitHub Pages -
+see setup step 5.
+
+It shares its look with the other JC Projects apps: the Overpass typeface
+(in `docs/fonts`), one flat colour band per app (red here), rows instead of
+cards, and light or dark following the phone.
 
 ## When it checks
 
 The workflow asks GitHub for a run every hour, but GitHub starts only a
 few of those a day, hours late and at no fixed time. So every run that
 does start makes a real check, whatever the time, and looks back at least
-a full day; flights that are already logged are skipped. If OpenSky can't
-be reached, the run fails and shows red in the Actions tab.
+a full day. Flights that are already logged are skipped, even when OpenSky
+has re-timed them by a few minutes overnight (`SAME_FLIGHT` in the script).
+If OpenSky can't be reached, the run fails and shows red in the Actions tab.
 
 Departures show up within hours. Arrivals show up the next day, because
 OpenSky only publishes them overnight. A flight that is logged while still
