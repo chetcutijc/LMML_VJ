@@ -64,6 +64,7 @@ MILITARY_RANGES_URL = (
 # Military aircraft those ranges miss: ICAO24 address -> what it is.
 EXTRA_MILITARY = {
     "4d20ea": "IAI Heron drone",     # AS2633, Armed Forces of Malta
+    "4d20c3": "AW139 helicopter",    # AS1428, Armed Forces of Malta
 }
 MALTA_TZ = ZoneInfo("Europe/Malta")
 SHORT_GROUND_HOURS = 3               # below this, flag a VJ departure as "looks repositioned"
